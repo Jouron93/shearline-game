@@ -95,7 +95,7 @@ and notes) were left out.
 
 ## Assets and licenses
 
-Code is MIT (see [`LICENSE`](LICENSE)). The models in `packages/client/public/models/` and the audio
-in `packages/client/public/audio/` mix original work and third-party CC0 packs. The per-asset list,
-with sources and which license texts are or are not vendored here, is in
-[`assets/cc0/LICENSES.md`](assets/cc0/LICENSES.md).
+Code is MIT (see [`LICENSE`](LICENSE)). Third-party assets keep their own licenses; see
+[`assets/cc0/LICENSES.md`](assets/cc0/LICENSES.md). The models in `packages/client/public/models/`
+and the audio in `packages/client/public/audio/` mix original work and third-party CC0 packs. That
+file lists each asset, its source, and which license texts are or are not vendored here.
