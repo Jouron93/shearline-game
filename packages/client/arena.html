@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SKYHOOK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" />
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: #07080c; color: #e8e6df; font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+      canvas { display: block; }
+      #hud { position: fixed; inset: 0; pointer-events: none; zoom: var(--hud-scale, 1); }
+      .panel { position: absolute; padding: 10px 14px; background: linear-gradient(180deg, rgba(10, 12, 18, 0.78), rgba(6, 7, 11, 0.86)); border: 1px solid rgba(90, 200, 255, 0.22); border-left: 3px solid #2ee6ff; border-radius: 2px; font-size: 15px; line-height: 1.4; letter-spacing: 0.3px; text-shadow: 0 1px 2px #000; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+      #top { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(90, 200, 255, 0.22); border-bottom: 3px solid #ff9a2e; padding: 6px 22px 4px; min-width: 220px; }
+      #top b { font-family: "Barlow Condensed", "Rajdhani", sans-serif; font-size: 40px; letter-spacing: 2px; line-height: 1; display: block; }
+      #hot { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #ffb347; white-space: nowrap; }
+      #hot.on { color: #ff6a2a; }
+      #score { top: 14px; right: 14px; min-width: 170px; text-align: right; }
+      #score b { font-family: "Barlow Condensed", sans-serif; font-size: 34px; line-height: 1; display: block; color: #2ee6ff; }
+      #score small { display: block; opacity: 0.8; }
+      #bars { left: 14px; bottom: 14px; min-width: 240px; }
+      #bars b { font-family: "Barlow Condensed", sans-serif; font-size: 20px; letter-spacing: 1px; }
+      .bar { height: 9px; background: rgba(255,255,255,0.12); border-radius: 1px; overflow: hidden; margin-top: 4px; }
+      .bar i { display: block; height: 100%; transition: width 0.08s linear; }
+      .bar.shield i { background: linear-gradient(90deg, #2ee6ff, #7fd4ff); box-shadow: 0 0 8px rgba(46, 230, 255, 0.7); }
+      .bar.shield.over i { background: linear-gradient(90deg, #ffffff, #bff6ff); }
+      .bar.hp i { background: linear-gradient(90deg, #6fd08c, #a8f0b5); }
+      #feed { right: 14px; top: 100px; max-width: 340px; font-size: 14px; border-left-color: rgba(255, 179, 71, 0.5); }
+      #feed div { opacity: 0.92; }
+      #feed .me { color: #2ee6ff; }
+      #feed .dead { color: #ff6a4a; }
+      #feed .hot { color: #ffb347; }
+      #crosshair { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #000; }
+      #crosshair::before, #crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #fff; border-color: #fff transparent #fff transparent; transform: rotate(45deg) scale(0.4); opacity: 0; border-radius: 2px; }
+      #crosshair::after { transform: rotate(-45deg) scale(0.4); }
+      /* The hook reticle: a ring when a building is in rope range, dim while the rope recharges. */
+      #hook { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px; border: 2px solid #ffd36b; border-radius: 50%; opacity: 0; transition: opacity 0.1s, transform 0.1s; box-shadow: 0 0 8px rgba(255, 211, 107, 0.6); }
+      #hook.ready { opacity: 0.9; transform: scale(1); }
+      #hook.cool { opacity: 0.35; border-style: dashed; transform: scale(0.8); }
+      #hook.roped { opacity: 1; border-color: #2ee6ff; transform: scale(1.3); }
+      #lock { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5, 6, 10, 0.55); pointer-events: auto; cursor: pointer; }
+      #lock div { font-family: "Barlow Condensed", sans-serif; font-size: 44px; letter-spacing: 6px; color: #fff; text-shadow: 0 0 20px rgba(46, 230, 255, 0.7); text-align: center; }
+      #lock small { display: block; font-family: "Rajdhani", sans-serif; font-size: 16px; letter-spacing: 1px; opacity: 0.85; margin-top: 8px; }
+      #muzzle { position: absolute; width: 10px; height: 10px; }
+      #crosshair.hit::before, #crosshair.hit::after, #crosshair.head::before, #crosshair.head::after { animation: marker 0.22s ease-out forwards; }
+      #crosshair.head::before, #crosshair.head::after { border-color: #ffb347 transparent #ffb347 transparent; }
+      @keyframes marker { 0% { opacity: 1; transform: rotate(45deg) scale(0.5); } 100% { opacity: 0; transform: rotate(45deg) scale(1.1); } }
+      .dmg { position: absolute; top: calc(50% - 30px); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 22px; color: #fff; text-shadow: 0 0 6px #000, 0 2px 2px #000; animation: dmg 0.7s ease-out forwards; pointer-events: none; }
+      .dmg.head { color: #ffb347; font-size: 28px; }
+      @keyframes dmg { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -48px); } }
+      #marker { position: absolute; transform: translate(-50%, -100%); text-align: center; white-space: nowrap; font-family: "Barlow Condensed", sans-serif; font-size: 16px; letter-spacing: 2px; color: #ffb347; text-shadow: 0 0 8px #000; pointer-events: none; }
+      #marker i { display: block; width: 14px; height: 14px; margin: 2px auto 0; background: #ff6a2a; transform: rotate(45deg); box-shadow: 0 0 10px #ff6a2a; }
+      #marker.next { color: #e8e6df; } #marker.next i { background: #e8e6df; box-shadow: 0 0 6px #fff; }
+      #center { top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; display: none; pointer-events: auto; min-width: 300px; }
+      #center h2 { font-family: "Barlow Condensed", sans-serif; font-size: 44px; letter-spacing: 3px; margin: 0 0 6px; color: #ffb347; }
+      #center table { margin: 8px auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      #center td { padding: 2px 10px; }
+      #center tr.me td { color: #2ee6ff; }
+      #center button.cta { font-size: 18px; padding: 10px 18px; border-radius: 4px; border: 0; background: #ff6a2a; color: #fff; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+      .intro { text-align: left; max-width: min(560px, 92vw); font-size: 17px; line-height: 1.5; }
+      .intro .step { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+      .intro .step b { font-family: "Barlow Condensed", sans-serif; font-size: 34px; color: #ff6a2a; text-align: center; }
+      .intro .fine { font-size: 13px; opacity: 0.75; margin-top: 10px; }
+      #board { top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; min-width: 360px; }
+      #board table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      #board td, #board th { padding: 3px 8px; text-align: right; }
+      #board td:first-child, #board th:first-child { text-align: left; }
+      #board tr.me td { color: #2ee6ff; }
+      #streak { position: absolute; top: 26%; left: 50%; transform: translateX(-50%); font-family: "Barlow Condensed", sans-serif; font-size: 38px; letter-spacing: 4px; color: #ffb347; text-shadow: 0 0 14px rgba(255, 106, 42, 0.8), 0 2px 2px #000; opacity: 0; transition: opacity 0.2s; }
+      #streak.on { opacity: 1; }
+      #lowhp { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, rgba(200, 20, 20, 0.6) 100%); opacity: 0; transition: opacity 0.15s; }
+      #hurt { position: fixed; top: 50%; left: 50%; width: 260px; height: 260px; margin: 0; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
+      #hurt::before { content: ""; position: absolute; left: 50%; top: 0; width: 0; height: 0; transform: translateX(-50%); border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 26px solid rgba(255, 60, 40, 0.9); filter: drop-shadow(0 0 8px rgba(255, 60, 40, 0.8)); }
+      #diag { position: fixed; top: 8px; left: 8px; z-index: 20; font: 12px/1.35 ui-monospace, Consolas, monospace; color: #cfe; background: rgba(0, 0, 0, 0.55); padding: 6px 8px; white-space: pre; pointer-events: none; }
+      #flash { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(255, 40, 20, 0.55) 100%); opacity: 0; transition: opacity 0.25s; }
+      #hint { bottom: 110px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 16px; max-width: min(640px, 92vw); border-color: rgba(255, 179, 71, 0.5); transition: opacity 0.3s; }
+      #hint:empty { display: none; }
+      kbd { background: rgba(255,255,255,0.12); padding: 0 5px; border-radius: 3px; font-size: 12px; }
+      #start { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 30%, #2a1030, #07080c 70%); pointer-events: auto; }
+      #start form { display: grid; gap: 10px; width: min(380px, 90vw); }
+      #start h1 { font-family: "Barlow Condensed", sans-serif; font-size: 64px; letter-spacing: 8px; margin: 0; color: #2ee6ff; text-shadow: 0 0 24px rgba(46, 230, 255, 0.5); }
+      #start p { margin: 0; opacity: 0.85; }
+      #start input, #start button { font-size: 18px; padding: 10px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: #11131a; color: #fff; }
+      #start button { background: #ff6a2a; border: 0; cursor: pointer; font-weight: 700; letter-spacing: 1px; }
+      #settings { pointer-events: auto; right: 14px; top: 50%; transform: translateY(-50%); min-width: 300px; }
+      #settings label { display: grid; grid-template-columns: 1fr 160px; align-items: center; gap: 10px; font-size: 14px; }
+      #settings h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: 2px; }
+      #settings p { font-size: 12px; opacity: 0.8; margin: 6px 0 0; }
+      [hidden] { display: none !important; }
+      @media (pointer: coarse) { #bars, #score { font-size: 12px; min-width: 150px; } #feed { top: 80px; max-width: 58vw; font-size: 11px; } }
+    </style>
+  </head>
+  <body>
+    <div id="start">
+      <form id="startForm">
+        <h1>SKYHOOK</h1>
+        <p><b>Hook. Hold. Hunt.</b> Grapple between rooftops, hold the Hot Roof, hunt whoever holds it. First to 150.</p>
+        <input id="name" placeholder="Your name" maxlength="16" autocomplete="off" />
+        <button type="submit">DROP IN</button>
+        <p style="font-size:12px"><kbd>WASD</kbd> move · mouse look · <kbd>Space</kbd> jump · click fire · <b>right mouse</b> or <kbd>LT</kbd> hook · <kbd>Tab</kbd> scoreboard · gamepad works</p>
+      </form>
+    </div>
+    <div id="flash"></div>
+    <div id="lowhp"></div>
+    <div id="hurt"></div>
+    <div id="lock" hidden><div>CLICK TO PLAY<small>mouse locks to the game · Esc releases it · the pad works without clicking</small></div></div>
+    <div id="hud">
+      <div id="crosshair"></div>
+      <div id="hook"></div>
+      <div id="top" class="panel"><b id="timer">5:00</b><div id="hot">FILLING THE SKYLINE</div></div>
+      <div id="score" class="panel"><b id="myScore">0</b><small id="leader"></small></div>
+      <div id="bars" class="panel"></div>
+      <div id="feed" class="panel"></div>
+      <div id="marker" hidden><span id="markerText">HOT ROOF</span><i></i></div>
+      <div id="streak"></div>
+      <div id="hint" class="panel"></div>
+      <div id="board" class="panel"></div>
+      <div id="center" class="panel"></div>
+    </div>
+    <script type="module" src="/src/arena/main.ts"></script>
+  </body>
+</html>

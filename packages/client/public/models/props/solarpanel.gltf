@@ -1,0 +1,204 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 354,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5126,
+      "count": 186,
+      "max": [
+        0.44999998807907104,
+        0.3709160387516022,
+        0.2249986231327057
+      ],
+      "min": [
+        -0.44999998807907104,
+        -0.0000027492642402648926,
+        -0.22500136494636536
+      ],
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 186,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 186,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 708,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 135,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 354
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 708,
+      "byteLength": 2232,
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 136,
+          "byteLength": 1599,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 186
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 2940,
+      "byteLength": 744,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 1736,
+          "byteLength": 575,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 186
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 3684,
+      "byteLength": 1488,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 2312,
+          "byteLength": 485,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 186
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "spacebits_texture",
+      "mimeType": "image/png",
+      "uri": "spacebits_texture.png"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "solarpanel.bin",
+      "byteLength": 2800
+    },
+    {
+      "byteLength": 5172,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "spacebits_texture",
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.6000000238418579,
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.15124",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "TEXCOORD_0": 2,
+            "NORMAL": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "solarpanel",
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression"
+  ]
+}

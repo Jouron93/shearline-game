@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SHEARLINE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" />
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: #07080c; color: #e8e6df; font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+      canvas { display: block; touch-action: none; }
+      #hud { position: fixed; inset: 0; pointer-events: none; }
+      .panel { position: absolute; padding: 10px 14px; background: linear-gradient(180deg, rgba(10, 12, 18, 0.78), rgba(6, 7, 11, 0.86)); border: 1px solid rgba(255, 179, 71, 0.22); border-left: 3px solid #e4572e; border-radius: 2px; font-size: 15px; line-height: 1.4; letter-spacing: 0.3px; text-shadow: 0 1px 2px #000; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+      #top { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(255, 179, 71, 0.22); border-bottom: 3px solid #e4572e; padding: 6px 22px 4px; min-width: 150px; }
+      #top b { font-family: "Barlow Condensed", "Rajdhani", sans-serif; font-size: 40px; letter-spacing: 2px; line-height: 1; display: block; }
+      #phase { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; white-space: nowrap; }
+      #phase.danger { color: #ff6a4a; }
+      #phase kbd { font-size: 11px; }
+      .intro { text-align: left; max-width: min(560px, 92vw); font-size: 17px; line-height: 1.5; }
+      .intro h2 { font-family: "Barlow Condensed", sans-serif; font-size: 44px; letter-spacing: 3px; margin: 0 0 6px; color: #ffb347; }
+      .intro p { margin: 4px 0; }
+      .intro .step { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+      .intro .step b { font-family: "Barlow Condensed", sans-serif; font-size: 34px; color: #e4572e; text-align: center; }
+      .intro .fine { font-size: 13px; opacity: 0.75; margin-top: 10px; }
+      #ladder { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 3px; }
+      #ladder i { display: grid; place-items: center; width: 30px; height: 26px; background: rgba(10, 12, 18, 0.7); border: 1px solid rgba(255, 255, 255, 0.14); font-style: normal; font-size: 12px; font-weight: 600; color: rgba(232, 230, 223, 0.8); }
+      #ladder i.gone { background: rgba(20, 8, 6, 0.6); color: rgba(255, 255, 255, 0.25); border-color: rgba(255, 90, 31, 0.15); }
+      #ladder i.front { background: #e4572e; color: #fff; border-color: #ffb347; box-shadow: 0 0 12px rgba(255, 106, 42, 0.8); animation: burn 0.9s ease-in-out infinite alternate; }
+      #ladder i.you { outline: 2px solid #6fb7ff; outline-offset: -2px; color: #fff; }
+      @keyframes burn { from { box-shadow: 0 0 6px rgba(255, 106, 42, 0.5); } to { box-shadow: 0 0 16px rgba(255, 140, 60, 1); } }
+      #left { left: 14px; bottom: 14px; min-width: 230px; }
+      #left b { font-family: "Barlow Condensed", sans-serif; font-size: 20px; letter-spacing: 1px; }
+      #right { right: 14px; bottom: 14px; min-width: 240px; }
+      #center { top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; display: none; }
+      #hint { bottom: 96px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 16px; max-width: min(640px, 92vw); border-color: rgba(255, 179, 71, 0.5); transition: opacity 0.3s; }
+      #hint:empty { opacity: 0; }
+      #invite { top: 12px; left: 12px; pointer-events: auto; cursor: pointer; color: #ffb347; font-weight: 700; letter-spacing: 1px; font-size: 13px; }
+      #settings { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); pointer-events: auto; display: grid; gap: 8px; }
+      #settings[hidden], #invite[hidden] { display: none; }
+      #center { pointer-events: auto; }
+      #center button.cta { font-size: 18px; padding: 10px 18px; border-radius: 6px; border: 0; background: #e4572e; color: #fff; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+      #center button.ghost { font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #e8e6df; cursor: pointer; }
+      #settings h3 { margin: 0 0 4px; letter-spacing: 3px; }
+      #settings label { display: grid; grid-template-columns: 1fr 160px; align-items: center; gap: 10px; font-size: 14px; }
+      #settings input[type=range] { width: 160px; }
+      #settings input[type=checkbox] { justify-self: end; width: 18px; height: 18px; }
+      #settings p { font-size: 12px; opacity: 0.8; margin: 6px 0 0; }
+      #hud { zoom: var(--hud-scale, 1); }
+      #invite:hover { background: rgba(228, 87, 46, 0.6); color: #fff; }
+      /* Touch layout: left half is the stick zone, right half the look zone, cluster bottom-right. */
+      #stickZone { position: absolute; left: 0; top: 0; width: 50%; height: 100%; pointer-events: auto; touch-action: none; }
+      #lookZone { position: absolute; right: 0; top: 0; width: 50%; height: 100%; pointer-events: auto; touch-action: none; }
+      #cluster { position: absolute; right: 16px; bottom: 90px; display: grid; grid-template-columns: repeat(2, 74px); gap: 10px; pointer-events: auto; }
+      #cluster button { width: 74px; height: 74px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); background: rgba(8,10,16,0.55); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 1px; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #cluster button:active { background: rgba(228,87,46,0.75); }
+      @media (pointer: coarse) {
+        #left, #right { font-size: 12px; min-width: 150px; }
+        /* #hud prefix: this block sits above the base rules, so it needs the extra specificity. */
+        #hud #feed { left: 12px; right: auto; top: 84px; max-width: 58vw; font-size: 11px; }
+        #hud #hint { left: 12px; right: auto; transform: none; bottom: 150px; max-width: calc(100vw - 250px); font-size: 14px; text-align: left; }
+        #cluster { bottom: 150px; grid-template-columns: repeat(3, 64px); gap: 8px; }
+        #cluster button { width: 64px; height: 64px; font-size: 12px; }
+        #crosshair { width: 10px; height: 10px; margin: -5px; }
+      }
+      #feed { right: 14px; top: 14px; max-width: 340px; font-size: 13px; border-left-color: rgba(255, 179, 71, 0.5); }
+      #feed div { opacity: 0.9; }
+      #crosshair { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #000; }
+      /* Hit marker: four ticks that flash out from the dot; red-gold on a headshot. */
+      #crosshair::before, #crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #fff; border-color: #fff transparent #fff transparent; transform: rotate(45deg) scale(0.4); opacity: 0; border-radius: 2px; }
+      #crosshair::after { transform: rotate(-45deg) scale(0.4); }
+      #crosshair.hit::before, #crosshair.hit::after, #crosshair.head::before, #crosshair.head::after { animation: marker 0.22s ease-out forwards; }
+      #crosshair.head::before, #crosshair.head::after { border-color: #ffb347 transparent #ffb347 transparent; }
+      @keyframes marker { 0% { opacity: 1; transform: rotate(45deg) scale(0.5); } 100% { opacity: 0; transform: rotate(45deg) scale(1.1); } }
+      .dmg { position: absolute; top: calc(50% - 30px); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 22px; color: #fff; text-shadow: 0 0 6px #000, 0 2px 2px #000; animation: dmg 0.7s ease-out forwards; pointer-events: none; }
+      .dmg.head { color: #ffb347; font-size: 28px; }
+      @keyframes dmg { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -48px); } }
+      .bar { height: 7px; background: rgba(255,255,255,0.12); border-radius: 1px; overflow: hidden; margin-top: 4px; }
+      .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3a, #e4572e); box-shadow: 0 0 8px rgba(255, 106, 42, 0.6); }
+      .bar.hp i { background: #6fd08c; }
+      .warn { color: #ffb347; }
+      .dead { color: #c77dff; }
+      kbd { background: rgba(255,255,255,0.12); padding: 0 5px; border-radius: 3px; font-size: 12px; }
+      #start { position: fixed; inset: 0; display: grid; place-items: center; background: #07080c; pointer-events: auto; }
+      #start form { display: grid; gap: 10px; width: min(360px, 90vw); }
+      #start h1 { font-size: 44px; letter-spacing: 6px; margin: 0 0 4px; }
+      #start p { margin: 0; opacity: 0.8; }
+      #start input, #start button { font-size: 18px; padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #11131a; color: #fff; }
+      #start button { background: #e4572e; border: 0; cursor: pointer; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="start">
+      <form id="startForm">
+        <h1>SHEARLINE</h1>
+        <p>Dive a falling tower for loot. Outrun the collapse. Reach the roof carrying more than the seat price.</p>
+        <input id="name" placeholder="Your name" maxlength="16" autocomplete="off" />
+        <button type="submit">DROP IN</button>
+        <p style="font-size:12px"><kbd>WASD</kbd> move · mouse look · <kbd>Space</kbd> jump · click fire · <kbd>F</kbd> saw · <kbd>E</kbd> loot · <kbd>G</kbd> board pod · <kbd>1–8</kbd> vote what falls (dead) · gamepad works</p>
+      </form>
+    </div>
+    <div id="hud">
+      <div id="crosshair"></div>
+      <div id="top" class="panel"><b id="timer">0:00</b><div id="phase">connecting</div></div>
+      <div id="left" class="panel"></div>
+      <div id="right" class="panel"></div>
+      <div id="feed" class="panel"></div>
+      <div id="center" class="panel"></div>
+      <div id="hint" class="panel"></div>
+      <div id="ladder"></div>
+      <button id="invite" class="panel" hidden>INVITE A FRIEND</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

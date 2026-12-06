@@ -1,0 +1,27 @@
+# Cloudflare Tunnel ingress for SHEARLINE (free plan; WebSockets are on by default, unmetered).
+# Copy to %USERPROFILE%\.cloudflared\config.yml, replace <tunnel-id> and the hostnames.
+#
+#   cloudflared tunnel login
+#   cloudflared tunnel create shearline
+#   cloudflared tunnel route dns shearline play.example.com
+#   cloudflared tunnel route dns shearline api.example.com
+#   cloudflared tunnel run shearline
+#
+# The client build reads VITE_SERVER_URL=wss://api.example.com (see deploy/.env.production.example);
+# Cloudflare terminates TLS at the edge, so the origin stays plain ws on 127.0.0.1:2567.
+
+tunnel: <tunnel-id>
+credentials-file: C:\Users\<you>\.cloudflared\<tunnel-id>.json
+
+ingress:
+  # Game server (Colyseus): the browser connects over wss://, the tunnel speaks http to the origin.
+  - hostname: api.example.com
+    service: http://127.0.0.1:2567
+    originRequest:
+      noTLSVerify: true
+      connectTimeout: 10s
+  # Static client: `vite preview` of the production build (or point this at Cloudflare Pages instead).
+  - hostname: play.example.com
+    service: http://127.0.0.1:4173
+  # Required catch-all.
+  - service: http_status:404

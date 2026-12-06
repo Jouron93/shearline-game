@@ -1,0 +1,879 @@
+{
+  "label": "before-static",
+  "url": "http://127.0.0.1:4173/arena.html?auto=1&capture=1&renderer=webgl2&name=Probe&seed=foundry-props",
+  "res": {
+    "overview": {
+      "total": {
+        "drawCalls": 64,
+        "triangles": 43897
+      },
+      "viewOnly": {
+        "drawCalls": 40,
+        "triangles": 26763
+      },
+      "byPass": {
+        "view": {
+          "draws": 40,
+          "tris": 27179.666666666668
+        },
+        "shadow": {
+          "draws": 24,
+          "tris": 17134
+        }
+      },
+      "rows": {
+        "view Mesh": {
+          "draws": 7,
+          "tris": 972
+        },
+        "shadow I antenna:shadow:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "shadow I watertank:shadow:L2:watertank": {
+          "draws": 1,
+          "tris": 2757
+        },
+        "shadow I ventstack:shadow:L2:ventstack": {
+          "draws": 1,
+          "tris": 330
+        },
+        "shadow I hvac:shadow:L2:hvac": {
+          "draws": 1,
+          "tris": 1940
+        },
+        "shadow I cargodepot_A:shadow:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "shadow I pipes:shadow:L2:pipes": {
+          "draws": 1,
+          "tris": 563
+        },
+        "shadow I cargo_A_stacked:shadow:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "shadow I lights:shadow:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "shadow I duct:shadow:L2:duct": {
+          "draws": 1,
+          "tris": 783
+        },
+        "shadow I skylight:shadow:L2:skylight": {
+          "draws": 1,
+          "tris": 755
+        },
+        "shadow I acunit:shadow:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "shadow I rocks_A:shadow:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "shadow I dumpster:shadow:L0:dumpster": {
+          "draws": 1,
+          "tris": 126
+        },
+        "shadow I containers_A:shadow:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "shadow I containers_B:shadow:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "shadow I box_A:shadow:L0:box_A": {
+          "draws": 1,
+          "tris": 160
+        },
+        "shadow I box_B:shadow:L0:box_B": {
+          "draws": 1,
+          "tris": 20
+        },
+        "shadow I bench:shadow:L0:bench": {
+          "draws": 1,
+          "tris": 176
+        },
+        "shadow I Shadow Map [ ID: 26 ]/*": {
+          "draws": 4,
+          "tris": 3776
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I antenna:L2:antenna": {
+          "draws": 1,
+          "tris": 528
+        },
+        "view I watertank:L2:watertank": {
+          "draws": 1,
+          "tris": 4595
+        },
+        "view I ventstack:L2:ventstack": {
+          "draws": 1,
+          "tris": 440
+        },
+        "view I duct:L2:duct": {
+          "draws": 1,
+          "tris": 1566
+        },
+        "view I hvac:L2:hvac": {
+          "draws": 1,
+          "tris": 3395
+        },
+        "view I pipes:L2:pipes": {
+          "draws": 1,
+          "tris": 1126
+        },
+        "view I cargodepot_A:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "view I cargo_A_stacked:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "view I lights:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "view I acunit:L2:acunit": {
+          "draws": 1,
+          "tris": 276
+        },
+        "view I skylight:L2:skylight": {
+          "draws": 1,
+          "tris": 906
+        },
+        "view I windturbine_low:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "view I rocks_A:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "view I dumpster:L0:dumpster": {
+          "draws": 1,
+          "tris": 252
+        },
+        "view I containers_A:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "view I containers_B:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "view I box_A:L0:box_A": {
+          "draws": 1,
+          "tris": 256
+        },
+        "view I box_B:L0:box_B": {
+          "draws": 1,
+          "tris": 40
+        },
+        "view I bench:L0:bench": {
+          "draws": 1,
+          "tris": 264
+        },
+        "view I Mesh": {
+          "draws": 7,
+          "tris": 6896
+        },
+        "view I windturbine_low:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view Sprite": {
+          "draws": 2,
+          "tris": 4
+        },
+        "view Points": {
+          "draws": 2,
+          "tris": 416.6666666666667
+        },
+        "view roof-numbers": {
+          "draws": 1,
+          "tris": 32
+        },
+        "view Output Color Transform": {
+          "draws": 1,
+          "tris": 1
+        }
+      }
+    },
+    "roof0": {
+      "total": {
+        "drawCalls": 67,
+        "triangles": 48588
+      },
+      "viewOnly": {
+        "drawCalls": 43,
+        "triangles": 31454
+      },
+      "byPass": {
+        "view": {
+          "draws": 43,
+          "tris": 31870.666666666668
+        },
+        "shadow": {
+          "draws": 24,
+          "tris": 17134
+        }
+      },
+      "rows": {
+        "view Mesh": {
+          "draws": 7,
+          "tris": 972
+        },
+        "shadow I antenna:shadow:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "shadow I watertank:shadow:L2:watertank": {
+          "draws": 1,
+          "tris": 2757
+        },
+        "shadow I ventstack:shadow:L2:ventstack": {
+          "draws": 1,
+          "tris": 330
+        },
+        "shadow I hvac:shadow:L2:hvac": {
+          "draws": 1,
+          "tris": 1940
+        },
+        "shadow I cargodepot_A:shadow:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "shadow I pipes:shadow:L2:pipes": {
+          "draws": 1,
+          "tris": 563
+        },
+        "shadow I cargo_A_stacked:shadow:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "shadow I lights:shadow:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "shadow I duct:shadow:L2:duct": {
+          "draws": 1,
+          "tris": 783
+        },
+        "shadow I skylight:shadow:L2:skylight": {
+          "draws": 1,
+          "tris": 755
+        },
+        "shadow I acunit:shadow:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "shadow I rocks_A:shadow:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "shadow I dumpster:shadow:L0:dumpster": {
+          "draws": 1,
+          "tris": 126
+        },
+        "shadow I containers_A:shadow:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "shadow I containers_B:shadow:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "shadow I box_A:shadow:L0:box_A": {
+          "draws": 1,
+          "tris": 160
+        },
+        "shadow I box_B:shadow:L0:box_B": {
+          "draws": 1,
+          "tris": 20
+        },
+        "shadow I bench:shadow:L0:bench": {
+          "draws": 1,
+          "tris": 176
+        },
+        "shadow I Shadow Map [ ID: 26 ]/*": {
+          "draws": 4,
+          "tris": 3776
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I rocks_A:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "view I cargodepot_A:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "view I hvac:L2:hvac": {
+          "draws": 1,
+          "tris": 2910
+        },
+        "view I hvac:L1:hvac": {
+          "draws": 1,
+          "tris": 1213
+        },
+        "view I watertank:L2:watertank": {
+          "draws": 1,
+          "tris": 4595
+        },
+        "view I pipes:L2:pipes": {
+          "draws": 1,
+          "tris": 1126
+        },
+        "view I ventstack:L2:ventstack": {
+          "draws": 1,
+          "tris": 330
+        },
+        "view I ventstack:L1:ventstack": {
+          "draws": 1,
+          "tris": 276
+        },
+        "view I cargo_A_stacked:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "view I lights:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "view I skylight:L2:skylight": {
+          "draws": 1,
+          "tris": 906
+        },
+        "view I windturbine_low:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "view I dumpster:L0:dumpster": {
+          "draws": 1,
+          "tris": 252
+        },
+        "view I containers_A:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "view I containers_B:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "view I box_B:L0:box_B": {
+          "draws": 1,
+          "tris": 40
+        },
+        "view I bench:L0:bench": {
+          "draws": 1,
+          "tris": 220
+        },
+        "view I box_A:L0:box_A": {
+          "draws": 1,
+          "tris": 224
+        },
+        "view I Mesh": {
+          "draws": 7,
+          "tris": 6896
+        },
+        "view I windturbine_low:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I acunit:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "view I acunit:L1:acunit": {
+          "draws": 1,
+          "tris": 346
+        },
+        "view I antenna:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "view I antenna:L0:antenna": {
+          "draws": 1,
+          "tris": 660
+        },
+        "view I duct:L2:duct": {
+          "draws": 1,
+          "tris": 783
+        },
+        "view I duct:L0:duct": {
+          "draws": 1,
+          "tris": 3924
+        },
+        "view Points": {
+          "draws": 2,
+          "tris": 416.6666666666667
+        },
+        "view roof-numbers": {
+          "draws": 1,
+          "tris": 32
+        },
+        "view Output Color Transform": {
+          "draws": 1,
+          "tris": 1
+        }
+      }
+    },
+    "roof7": {
+      "total": {
+        "drawCalls": 67,
+        "triangles": 44554
+      },
+      "viewOnly": {
+        "drawCalls": 43,
+        "triangles": 27420
+      },
+      "byPass": {
+        "view": {
+          "draws": 43,
+          "tris": 27836.666666666668
+        },
+        "shadow": {
+          "draws": 24,
+          "tris": 17134
+        }
+      },
+      "rows": {
+        "view Mesh": {
+          "draws": 7,
+          "tris": 972
+        },
+        "shadow I antenna:shadow:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "shadow I watertank:shadow:L2:watertank": {
+          "draws": 1,
+          "tris": 2757
+        },
+        "shadow I ventstack:shadow:L2:ventstack": {
+          "draws": 1,
+          "tris": 330
+        },
+        "shadow I hvac:shadow:L2:hvac": {
+          "draws": 1,
+          "tris": 1940
+        },
+        "shadow I cargodepot_A:shadow:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "shadow I pipes:shadow:L2:pipes": {
+          "draws": 1,
+          "tris": 563
+        },
+        "shadow I cargo_A_stacked:shadow:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "shadow I lights:shadow:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "shadow I duct:shadow:L2:duct": {
+          "draws": 1,
+          "tris": 783
+        },
+        "shadow I skylight:shadow:L2:skylight": {
+          "draws": 1,
+          "tris": 755
+        },
+        "shadow I acunit:shadow:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "shadow I rocks_A:shadow:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "shadow I dumpster:shadow:L0:dumpster": {
+          "draws": 1,
+          "tris": 126
+        },
+        "shadow I containers_A:shadow:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "shadow I containers_B:shadow:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "shadow I box_A:shadow:L0:box_A": {
+          "draws": 1,
+          "tris": 160
+        },
+        "shadow I box_B:shadow:L0:box_B": {
+          "draws": 1,
+          "tris": 20
+        },
+        "shadow I bench:shadow:L0:bench": {
+          "draws": 1,
+          "tris": 176
+        },
+        "shadow I Shadow Map [ ID: 26 ]/*": {
+          "draws": 4,
+          "tris": 3776
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I duct:L2:duct": {
+          "draws": 1,
+          "tris": 1044
+        },
+        "view I antenna:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "view I antenna:L1:antenna": {
+          "draws": 1,
+          "tris": 330
+        },
+        "view I watertank:L1:watertank": {
+          "draws": 1,
+          "tris": 4600
+        },
+        "view I watertank:L2:watertank": {
+          "draws": 1,
+          "tris": 1838
+        },
+        "view I hvac:L2:hvac": {
+          "draws": 1,
+          "tris": 1455
+        },
+        "view I hvac:L0:hvac": {
+          "draws": 1,
+          "tris": 2470
+        },
+        "view I ventstack:L2:ventstack": {
+          "draws": 1,
+          "tris": 110
+        },
+        "view I ventstack:L0:ventstack": {
+          "draws": 1,
+          "tris": 552
+        },
+        "view I acunit:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "view I cargo_A_stacked:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "view I lights:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "view I skylight:L2:skylight": {
+          "draws": 1,
+          "tris": 453
+        },
+        "view I windturbine_low:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "view I dumpster:L0:dumpster": {
+          "draws": 1,
+          "tris": 126
+        },
+        "view I containers_A:L0:containers_A": {
+          "draws": 1,
+          "tris": 560
+        },
+        "view I containers_B:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "view I box_A:L0:box_A": {
+          "draws": 1,
+          "tris": 224
+        },
+        "view I box_B:L0:box_B": {
+          "draws": 1,
+          "tris": 20
+        },
+        "view I bench:L0:bench": {
+          "draws": 1,
+          "tris": 264
+        },
+        "view I windturbine_low:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I Mesh": {
+          "draws": 7,
+          "tris": 6896
+        },
+        "view I cargodepot_A:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "view I pipes:L2:pipes": {
+          "draws": 1,
+          "tris": 563
+        },
+        "view I rocks_A:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "view Sprite": {
+          "draws": 1,
+          "tris": 2
+        },
+        "view Points": {
+          "draws": 2,
+          "tris": 416.6666666666667
+        },
+        "view roof-numbers": {
+          "draws": 1,
+          "tris": 32
+        },
+        "view Output Color Transform": {
+          "draws": 1,
+          "tris": 1
+        }
+      }
+    },
+    "top": {
+      "total": {
+        "drawCalls": 64,
+        "triangles": 43897
+      },
+      "viewOnly": {
+        "drawCalls": 40,
+        "triangles": 26763
+      },
+      "byPass": {
+        "view": {
+          "draws": 40,
+          "tris": 27179.666666666668
+        },
+        "shadow": {
+          "draws": 24,
+          "tris": 17134
+        }
+      },
+      "rows": {
+        "view Mesh": {
+          "draws": 7,
+          "tris": 972
+        },
+        "shadow I antenna:shadow:L2:antenna": {
+          "draws": 1,
+          "tris": 396
+        },
+        "shadow I watertank:shadow:L2:watertank": {
+          "draws": 1,
+          "tris": 2757
+        },
+        "shadow I ventstack:shadow:L2:ventstack": {
+          "draws": 1,
+          "tris": 330
+        },
+        "shadow I hvac:shadow:L2:hvac": {
+          "draws": 1,
+          "tris": 1940
+        },
+        "shadow I cargodepot_A:shadow:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "shadow I pipes:shadow:L2:pipes": {
+          "draws": 1,
+          "tris": 563
+        },
+        "shadow I cargo_A_stacked:shadow:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "shadow I lights:shadow:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "shadow I duct:shadow:L2:duct": {
+          "draws": 1,
+          "tris": 783
+        },
+        "shadow I skylight:shadow:L2:skylight": {
+          "draws": 1,
+          "tris": 755
+        },
+        "shadow I acunit:shadow:L2:acunit": {
+          "draws": 1,
+          "tris": 138
+        },
+        "shadow I rocks_A:shadow:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "shadow I dumpster:shadow:L0:dumpster": {
+          "draws": 1,
+          "tris": 126
+        },
+        "shadow I containers_A:shadow:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "shadow I containers_B:shadow:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "shadow I box_A:shadow:L0:box_A": {
+          "draws": 1,
+          "tris": 160
+        },
+        "shadow I box_B:shadow:L0:box_B": {
+          "draws": 1,
+          "tris": 20
+        },
+        "shadow I bench:shadow:L0:bench": {
+          "draws": 1,
+          "tris": 176
+        },
+        "shadow I Shadow Map [ ID: 26 ]/*": {
+          "draws": 4,
+          "tris": 3776
+        },
+        "shadow I windturbine_low:shadow:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view I antenna:L2:antenna": {
+          "draws": 1,
+          "tris": 528
+        },
+        "view I watertank:L2:watertank": {
+          "draws": 1,
+          "tris": 4595
+        },
+        "view I ventstack:L2:ventstack": {
+          "draws": 1,
+          "tris": 440
+        },
+        "view I hvac:L2:hvac": {
+          "draws": 1,
+          "tris": 3395
+        },
+        "view I duct:L2:duct": {
+          "draws": 1,
+          "tris": 1566
+        },
+        "view I pipes:L2:pipes": {
+          "draws": 1,
+          "tris": 1126
+        },
+        "view I cargodepot_A:L0:cargodepot_A": {
+          "draws": 1,
+          "tris": 1848
+        },
+        "view I cargo_A_stacked:L0:cargo_A_stacked": {
+          "draws": 1,
+          "tris": 976
+        },
+        "view I lights:L0:lights": {
+          "draws": 1,
+          "tris": 356
+        },
+        "view I acunit:L2:acunit": {
+          "draws": 1,
+          "tris": 276
+        },
+        "view I skylight:L2:skylight": {
+          "draws": 1,
+          "tris": 906
+        },
+        "view I windturbine_low:L0:windturbine_low": {
+          "draws": 1,
+          "tris": 254
+        },
+        "view I rocks_A:L0:rocks_A": {
+          "draws": 1,
+          "tris": 88
+        },
+        "view I dumpster:L0:dumpster": {
+          "draws": 1,
+          "tris": 252
+        },
+        "view I containers_A:L0:containers_A": {
+          "draws": 1,
+          "tris": 840
+        },
+        "view I containers_B:L0:containers_B": {
+          "draws": 1,
+          "tris": 280
+        },
+        "view I box_A:L0:box_A": {
+          "draws": 1,
+          "tris": 256
+        },
+        "view I box_B:L0:box_B": {
+          "draws": 1,
+          "tris": 40
+        },
+        "view I bench:L0:bench": {
+          "draws": 1,
+          "tris": 264
+        },
+        "view I Mesh": {
+          "draws": 7,
+          "tris": 6896
+        },
+        "view I windturbine_low:L0:windturbine_low_fan": {
+          "draws": 1,
+          "tris": 572
+        },
+        "view Points": {
+          "draws": 2,
+          "tris": 416.6666666666667
+        },
+        "view Sprite": {
+          "draws": 2,
+          "tris": 4
+        },
+        "view roof-numbers": {
+          "draws": 1,
+          "tris": 32
+        },
+        "view Output Color Transform": {
+          "draws": 1,
+          "tris": 1
+        }
+      }
+    }
+  },
+  "errors": []
+}
